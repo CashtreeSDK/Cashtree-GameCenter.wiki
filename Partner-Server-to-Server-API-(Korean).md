@@ -69,7 +69,7 @@ private String md5(String s) {
 - 모든 API 요청은 각 parameter들의 값과 **시간**을 이용해 ```sig``` 라는 값을 생성해서 함께 요청되어야 합니다.
 - ```sig``` 값을 생성하는 방법은 **Partner Secret** 문자열과, ```partner``` parameter를 제외한 필수 parameter의 값들을 ```:``` 연결하여 md5 해시값을 구합니다.
 - 예를 들어 /gamecenter/api/partner/purchased API에는 ```prod_id```, ```currency```, ```price``` parameter가 필요합니다.
-- ```sig``` -> md5(PARTNER_SECRET1:시간:{prod_id}:{currency}:{price})
+- ```sig``` -> ```md5( PARTNER_SECRET1:시간:{prod_id}:{currency}:{price} )```
 
 ----
 
