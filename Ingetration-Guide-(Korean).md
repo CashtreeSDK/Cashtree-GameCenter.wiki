@@ -6,6 +6,7 @@
 ## Partner Key/Secret
 - SDK 및 Server API를 이용하기 위해서는 Partner Key/Secret가 필요합니다.
 - 제휴 및 Partner Key/Secret 발급 문의는 rnd@cashtree.id 로 메일 주시면 안내해 드리겠습니다.
+- 이미 제휴담당자를 통해 전달되었을 수 있습니다.
 
 ## Client SDK
 - SDK는 git을 통해서 clone 하시거나 zip 파일로 다운받으실 수 있습니다.
@@ -17,7 +18,7 @@
     - 각 method에는 values 라는 string argument를 넘길수 있는데 최대 5개까지 전달할 수 있습니다.
     - values의 경우 각 게임마다 특성이 다르기 때문에 스펙이 정해져 있지 않지만, 모든 인자의 길이는 120 글자 미만이어야 합니다.
     - TrackCustomEvent 의 eventName의 형식은 디렉토리 처럼 입력해야 합니다. ```ev1/ev2/ev3``` 최대 3개의 깊이를 가질수 있고, 각 디렉토리 명의 최대 길이는 120 글자입니다.
-    - values, eventName의 스펙은 게임 안밖에서 진행할 이벤트의 종류를 협의하여 BD를 통해 별도로 전달합니다. 
+    - values, eventName의 스펙은 게임 안밖에서 진행할 이벤트의 종류를 협의하여, 제휴 담당자를 통해 별도로 전달합니다. 
 
 ## Server to Server API
 - [API Guide](https://github.com/CashtreeSDK/Cashtree-GameCenter/wiki/Partner-Server-to-Server-API-(Korean))
