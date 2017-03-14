@@ -9,8 +9,8 @@
 - 모든 API는 http, https 모두 호출 가능하며, 가능하면 POST로 데이터 전달해 주세요.
 - API URL은 ```https://api.ctree.id/gamecenter``` 로 시작됩니다.
 - 모든 API 요청에는 ```partner``` , ```tm```, ```sig``` 세개의 parameter가 필수입니다.
-    - ```partner``` : Partnet Key와 Secret, 시간을 이용해 생성한 Partner Encrypted Key
-    - ```tm``` : ```sig``` 대조 작업을 위한 시간 값
+    - ```partner``` : Partnet Key와 Secret, 시간(ms)을 이용해 생성한 Partner Encrypted Key
+    - ```tm``` : ```sig``` 대조 작업을 위한 시간(ms) 값
     - ```sig``` : Partner Secret와 ```tm```, 요청되는 다른 parameter 들을 연결한 문자열을 md5로 구한 해시값 
 
 ### 1-1. Partner Enctypted Key : ```partner```
@@ -80,7 +80,7 @@ private String md5(String s) {
 - URL: https://api.ctree.id/gamecenter/api/partner/purchased
 - Parameter
     - (기본) *partner* : **Partner Enctypted Key**
-    - (기본) *tm* : 시간
+    - (기본) *tm* : 시간(ms)
     - (기본) *sig* : 요청 값 hash. md5({Partner Secret}:{tm}:{prod_id}:{currency}:{price})
     - (필수) **prod_id** : 상품 ID
     - (필수) **currency** : 통화
