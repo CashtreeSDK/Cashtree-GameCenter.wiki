@@ -31,7 +31,7 @@
 ##### PHP 7.x
 ```php
 function partnerSig($partnerKey, $partnerSecret) : string {
-	$time = microtime(true);
+	$time = microtime(true)*1000;
 	$sig = substr(md5($partnerSecret.'^'.$time), 4, 10);
 	return implode('-', [$partnerKey, $time, $sig]);
 }
