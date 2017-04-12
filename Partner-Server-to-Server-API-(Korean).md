@@ -77,6 +77,7 @@ private String md5(String s) {
 
 ### 2-1. PartnerPurchased API
 - Google Play, 3자 결제 등 인앱 결제가 성공해서 유저의 재화에 변동이 생길때 호출되어야 하는 API입니다.
+- 쿠폰 연동이 되어 있는 경우 결제 시 Cashtree Cash로 바꿀수 있는 쿠폰 코드가 생성되어 응답에 포함됩니다.
 - URL: https://api.ctree.id/gamecenter/api/partner/purchased
 - Parameter
     - (기본) *partner* : **Partner Enctypted Key**
@@ -89,7 +90,9 @@ private String md5(String s) {
 - Sample
     - https://api.ctree.id/gamecenter/api/partner/purchased?partner=PARTNER_TEST1-1486010841464-e1070ffaeb&prod_id=GITEM013&currency=USD&price=0.3&tm=1486010841464&sig=18907bf37f320a3627c1a169c5ac4cc2
 - Response
-    - 성공 : HTTP STATUS(200), 응답 없음
+    - 성공 : HTTP STATUS(200), JSON
+        - 쿠폰코드가 없는 예: ```{"code":0,"result":{"coupon":"","reward":0},"msg":""}```
+        - 응답에 쿠폰 코드가 포함된 예: ```{"code":0,"result":{"coupon":"3FD4D6K3","reward":195},"msg":""}```
     - 실패 : HTTP STATUS(500), 에러 메시지 JSON
         - 예 : ```{"code":500,"msg":"Invalid request","result":{}}```
 
