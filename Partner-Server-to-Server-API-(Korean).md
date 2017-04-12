@@ -91,8 +91,10 @@ private String md5(String s) {
     - https://api.ctree.id/gamecenter/api/partner/purchased?partner=PARTNER_TEST1-1486010841464-e1070ffaeb&prod_id=GITEM013&currency=USD&price=0.3&tm=1486010841464&sig=18907bf37f320a3627c1a169c5ac4cc2
 - Response
     - 성공 : HTTP STATUS(200), JSON
-        - 쿠폰코드가 없는 예: ```{"code":0,"result":{"coupon":"","reward":0},"msg":""}```
-        - 응답에 쿠폰 코드가 포함된 예: ```{"code":0,"result":{"coupon":"3FD4D6K3","reward":195},"msg":""}```
+        - 쿠폰코드가 없는 예:
+            - ```{"code":0,"result":{"coupon":"","reward":0},"msg":""}```
+        - 응답에 쿠폰 코드가 포함된 예:
+            - ```{"code":0,"result":{"coupon":"3FD4D6K3","reward":195},"msg":""}```
     - 실패 : HTTP STATUS(500), 에러 메시지 JSON
         - 예 : ```{"code":500,"msg":"Invalid request","result":{}}```
 
