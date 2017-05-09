@@ -98,3 +98,19 @@ private String md5(String s) {
     - 실패 : HTTP STATUS(500), 에러 메시지 JSON
         - 예 : ```{"code":500,"msg":"Invalid request","result":{}}```
 
+### 2-2. PartnerCoupons API
+- PartnerPurchased API를 통해 생성된 쿠폰을 조회하는 API 입니다.
+- URL: https://api.ctree.id/gamecenter/api/partner/coupons
+- Parameter
+    - (기본) *partner* : **Partner Enctypted Key**
+    - (기본) *tm* : 시간(ms)
+    - (기본) *sig* : 요청 값 hash. md5({Partner Secret}:{tm}:{prod_id}:{currency}:{price})
+    - (필수) **transaction_ids** : 줄바꿈(\n, \r, \r\n 모두 가능)으로 구별된 transaction_id 문자열
+- Sample
+    - https://api.ctree.id/gamecenter/api/partner/coupons?partner=PARTNER_TEST1-1486010841464-e1070ffaeb&tm=1486010841464&transaction_ids=test_transaction_id1%0Atest_transaction_id2%0Atest_transaction_id3&sig=aec9b70cc18f17c7183215095cc4a4ae
+- Response
+    - 성공 : HTTP STATUS(200), JSON
+        - 예 : ```{"code":0,"result":[{"id":"test_transaction_id1","code":"0000000000","reward":"1"},{"id":"test_transaction_id2","code":"0000000001","reward":"1"},{"id":"test_transaction_id3","code":"0000000002","reward":"1"}],"msg":""}```
+    - 실패 : HTTP STATUS(500), 에러 메시지 JSON
+        - 예 : ```{"code":500,"msg":"Invalid request","result":{}}```
+
