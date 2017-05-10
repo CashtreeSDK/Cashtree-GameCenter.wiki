@@ -104,7 +104,7 @@ private String md5(String s) {
 - Parameter
     - (기본) *partner* : **Partner Enctypted Key**
     - (기본) *tm* : 시간(ms)
-    - (기본) *sig* : 요청 값 hash. md5({Partner Secret}:{tm}:{prod_id}:{currency}:{price})
+    - (기본) *sig* : 요청 값 hash. md5({Partner Secret}:{tm}:{transaction_ids})
     - (필수) **transaction_ids** : 줄바꿈(\n, \r, \r\n 모두 가능)으로 구별된 transaction_id 문자열
 - Sample
     - https://api.ctree.id/gamecenter/api/partner/coupons?partner=PARTNER_TEST1-1486010841464-e1070ffaeb&tm=1486010841464&transaction_ids=test_transaction_id1%0Atest_transaction_id2%0Atest_transaction_id3&sig=aec9b70cc18f17c7183215095cc4a4ae
